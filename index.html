@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOGLO | One Brand. Many Solutions.</title>
+    <meta name="description" content="Prints, gifts, packaging, farm produce & café essentials — all under the JOGLO brand, made for your business and everyday life.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jogloRed: '#EE1C25',
+                        jogloBlue: '#0066CC',
+                        jogloDark: '#0B2C6B',
+                        jogloFooter: '#071C42',
+                        jogloLight: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        opensans: ['Open Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(11, 44, 107, 0.12)',
+                        'glow': '0 0 25px rgba(0, 102, 204, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Modern Hero Background */
+        .hero-bg-shape {
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(0, 102, 204, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(238, 28, 37, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #EE1C25 0%, #B81D6A 50%, #0066CC 100%);
+            background-size: 200% 200%;
+            transition: all 0.4s ease;
+        }
+        .btn-gradient:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px -5px rgba(238, 28, 37, 0.4);
+        }
+
+        /* Section Divider Line */
+        .section-line::before,
+        .section-line::after {
+            content: "";
+            display: inline-block;
+            width: 36px;
+            height: 2px;
+            background: linear-gradient(90deg, #EE1C25, #0066CC);
+            vertical-align: middle;
+            margin: 0 12px;
+            border-radius: 99px;
+        }
+
+        /* Modern Product Cards */
+        .product-card {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -12px rgba(11, 44, 107, 0.18);
+            border-color: rgba(0, 102, 204, 0.3);
+        }
+
+        /* Logo Safi Kabisa - Bila Kibox Wala Kivuli */
+        .header-logo {
+            height: 85px;
+            width: auto;
+            object-fit: contain;
+            background: transparent;
+            mix-blend-mode: multiply; /* Inafanya background nyeupe ya picha iunganike na header */
+            transition: transform 0.3s ease;
+        }
+        .header-logo:hover {
+            transform: scale(1.02);
+        }
+        @media (min-width: 640px) {
+            .header-logo {
+                height: 105px;
+            }
+        }
+
+        /* Fullscreen Hero Slider */
+        .hero-slider-box {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 50px -12px rgba(11, 44, 107, 0.18);
+            background: #ffffff;
+        }
+        @media (min-width: 640px) {
+            .hero-slider-box {
+                height: 460px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-slider-box {
+                height: 500px;
+            }
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(0, 0) scale(1) !important;
+            z-index: 10;
+        }
+        
+        /* Unique Animations */
+        .slide-from-left { transform: translateX(-100px) scale(0.95); }
+        .slide-from-right { transform: translateX(100px) scale(0.95); }
+        .slide-from-top { transform: translateY(-80px) scale(0.95); }
+        .slide-from-bottom { transform: translateY(80px) scale(0.95); }
+        .slide-zoom-in { transform: scale(0.85); }
+        .slide-zoom-out { transform: scale(1.15); }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 0;
+            filter: contrast(1.03) saturate(1.05);
+        }
+
+        /* Modern Glass Caption */
+        .hero-caption {
+            position: absolute;
+            bottom: 52px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 8px 22px;
+            border-radius: 9999px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            white-space: nowrap;
+            z-index: 15;
+        }
+
+        /* Indicator Dots */
+        .slider-dots-container {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 6px 14px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #CBD5E1;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .slider-dot.active {
+            width: 24px;
+            background: linear-gradient(90deg, #EE1C25, #0066CC);
+        }
+    </style>
+</head>
+<body class="font-opensans text-gray-800 antialiased selection:bg-jogloBlue selection:text-white">
+
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200/60 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24 sm:h-32">
+                
+                <!-- LOGO SAFI BILA KIBOX -->
+                <a href="#" class="flex items-center shrink-0 bg-transparent">
+                    <img src="https://i.ibb.co/LdKMYCf9/joglo-logo-website-super-quality.png" alt="JOGLO Logo" class="header-logo" onerror="this.src='https://i.ibb.co/5g64Rgjh/joglo-only-hq.png'">
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-semibold text-gray-700">
+                    <a href="#" class="text-jogloBlue relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-0.5 after:bg-jogloBlue after:rounded-full">Home</a>
+                    <a href="#products" class="hover:text-jogloBlue transition-colors duration-200">Prints</a>
+                    <a href="#products" class="hover:text-jogloBlue transition-colors duration-200">Gifts</a>
+                    <a href="#products" class="hover:text-jogloBlue transition-colors duration-200">Studio</a>
+                    <a href="#products" class="hover:text-jogloBlue transition-colors duration-200">Industries</a>
+                    <a href="#products" class="hover:text-jogloBlue transition-colors duration-200">Packaging</a>
+                    <a href="#products" class="hover:text-jogloBlue transition-colors duration-200">Farm</a>
+                    <a href="#products" class="hover:text-jogloBlue transition-colors duration-200">Café</a>
+                    <a href="#products" class="hover:text-jogloBlue transition-colors duration-200">Holdings</a>
+                </nav>
+
+                <!-- Right Icons & CTA -->
+                <div class="flex items-center space-x-5">
+                    <button aria-label="Search" class="text-gray-700 hover:text-jogloBlue transition text-lg p-2 rounded-full hover:bg-gray-100">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    
+                    <button aria-label="Cart" onclick="openCart()" class="relative text-gray-700 hover:text-jogloBlue transition text-lg p-2 rounded-full hover:bg-gray-100">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="absolute top-0 right-0 bg-jogloRed text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md ring-2 ring-white">2</span>
+                    </button>
+
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-gradient-to-r from-jogloBlue to-blue-600 text-white text-xs font-bold tracking-wide hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300 transform hover:-translate-y-0.5">
+                        Contact Us
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden text-gray-800 text-2xl p-1">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Dropdown -->
+            <div id="mobileMenu" class="hidden lg:hidden pb-5 border-t border-gray-100 pt-4">
+                <div class="grid grid-cols-3 gap-2 text-sm font-semibold text-gray-700">
+                    <a href="#" class="text-jogloBlue py-1.5">Home</a>
+                    <a href="#products" class="py-1.5 hover:text-jogloBlue">Prints</a>
+                    <a href="#products" class="py-1.5 hover:text-jogloBlue">Gifts</a>
+                    <a href="#products" class="py-1.5 hover:text-jogloBlue">Studio</a>
+                    <a href="#products" class="py-1.5 hover:text-jogloBlue">Industries</a>
+                    <a href="#products" class="py-1.5 hover:text-jogloBlue">Packaging</a>
+                    <a href="#products" class="py-1.5 hover:text-jogloBlue">Farm</a>
+                    <a href="#products" class="py-1.5 hover:text-jogloBlue">Café</a>
+                    <a href="#products" class="py-1.5 hover:text-jogloBlue">Holdings</a>
+                </div>
+                <a href="#contact" class="mt-4 inline-block w-full text-center px-4 py-3 rounded-full bg-jogloBlue text-white text-sm font-bold shadow-md">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden hero-bg-shape py-12 sm:py-16 lg:py-20 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-6 z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-jogloBlue text-xs font-bold tracking-wider uppercase mb-5">
+                        <span class="w-2 h-2 rounded-full bg-jogloRed animate-pulse"></span>
+                        Premium Multi-Sector Brand
+                    </div>
+                    <h1 class="font-montserrat font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-gray-900">
+                        One Brand.<br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-jogloBlue via-blue-600 to-jogloRed">Many Solutions.</span>
+                    </h1>
+                    <p class="mt-5 text-gray-600 text-base sm:text-lg max-w-xl leading-relaxed font-normal">
+                        Prints, gifts, packaging, farm produce & café essentials — all under the JOGLO brand, made for your business and everyday life.
+                    </p>
+                    <div class="mt-8 flex flex-wrap items-center gap-4">
+                        <a href="#products" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full btn-gradient text-white font-bold text-sm shadow-lg">
+                            Explore Products <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#services" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-gray-200 bg-white text-gray-800 font-bold text-sm hover:border-jogloBlue hover:text-jogloBlue transition-all duration-300">
+                            Our Services
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual Composition - Fullscreen Hero Slider -->
+                <div class="lg:col-span-6 relative">
+                    <div class="hero-slider-box">
+                        
+                        <!-- Slide 1: Polo Shirt -->
+                        <div class="hero-slide slide-from-left active">
+                            <img src="https://i.ibb.co/CpZ5ZyNt/polo-mbele-super-quality.png" alt="JOGLO Polo Shirt" onerror="this.src='https://placehold.co/800x600/f0f4fa/0066CC?text=JOGLO+Polo'">
+                            <span class="hero-caption text-jogloBlue">Branded Polo Shirt</span>
+                        </div>
+
+                        <!-- Slide 2: Café Cup -->
+                        <div class="hero-slide slide-zoom-in">
+                            <img src="https://i.ibb.co/3mSGB9mF/bidhaa-kikombe-cafe.png" alt="JOGLO Café Cup" onerror="this.src='https://placehold.co/800x600/f0f4fa/EE1C25?text=JOGLO+Cup'">
+                            <span class="hero-caption text-jogloRed">Café Essentials</span>
+                        </div>
+
+                        <!-- Slide 3: Packaging Box -->
+                        <div class="hero-slide slide-from-right">
+                            <img src="https://i.ibb.co/9kbcYCLc/bidhaa-packaging.png" alt="JOGLO Packaging Box" onerror="this.src='https://placehold.co/800x600/f0f4fa/0066CC?text=JOGLO+Box'">
+                            <span class="hero-caption text-jogloBlue">Custom Packaging</span>
+                        </div>
+
+                        <!-- Slide 4: Farm Bag -->
+                        <div class="hero-slide slide-from-bottom">
+                            <img src="https://i.ibb.co/cc9hC3N8/bidhaa-shamba.png" alt="JOGLO Farm Bag" onerror="this.src='https://placehold.co/800x600/f0f4fa/0066CC?text=JOGLO+Farm'">
+                            <span class="hero-caption text-jogloBlue">Fresh Farm Produce</span>
+                        </div>
+
+                        <!-- Slide 5: Gift Box & Mug -->
+                        <div class="hero-slide slide-from-top">
+                            <img src="https://i.ibb.co/SDGcv2Wk/bidhaa-zawadi.png" alt="JOGLO Gift Box & Mug" onerror="this.src='https://placehold.co/800x600/f0f4fa/EE1C25?text=JOGLO+Gift'">
+                            <span class="hero-caption text-jogloRed">Corporate Gift Sets</span>
+                        </div>
+
+                        <!-- Modern Slider Dots -->
+                        <div class="slider-dots-container">
+                            <span class="slider-dot active" onclick="goToSlide(0)"></span>
+                            <span class="slider-dot" onclick="goToSlide(1)"></span>
+                            <span class="slider-dot" onclick="goToSlide(2)"></span>
+                            <span class="slider-dot" onclick="goToSlide(3)"></span>
+                            <span class="slider-dot" onclick="goToSlide(4)"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS SECTION -->
+    <section id="products" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12">
+                <span class="section-line text-xs font-bold tracking-[0.2em] text-jogloBlue uppercase">
+                    OUR PRODUCTS
+                </span>
+                <h2 class="font-montserrat font-extrabold text-3xl sm:text-4xl text-gray-900 mt-3 tracking-tight">
+                    Featured Products
+                </h2>
+                <p class="text-gray-500 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+                    Quality products printed with the JOGLO logo — ready for your brand, team, and customers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-7">
+
+                <!-- 1. Polo Shirt -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100/50 h-44 sm:h-56 flex items-center justify-center p-5">
+                        <img src="https://i.ibb.co/CpZ5ZyNt/polo-mbele-super-quality.png" alt="Polo Shirt" class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/400x300/f4f6f9/0066CC?text=JOGLO+Polo+Shirt'">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <h3 class="font-montserrat font-bold text-sm sm:text-base text-gray-900">Polo Shirt</h3>
+                        <p class="text-xs text-gray-500 mt-1">Premium branded polo</p>
+                    </div>
+                </div>
+
+                <!-- 2. Café Cup -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100/50 h-44 sm:h-56 flex items-center justify-center p-5">
+                        <img src="https://i.ibb.co/3mSGB9mF/bidhaa-kikombe-cafe.png" alt="Café Cup" class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/400x300/f4f6f9/EE1C25?text=JOGLO+Cafe+Cup'">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <h3 class="font-montserrat font-bold text-sm sm:text-base text-gray-900">Café Cup</h3>
+                        <p class="text-xs text-gray-500 mt-1">Hot drinks to go</p>
+                    </div>
+                </div>
+
+                <!-- 3. Packaging Box -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100/50 h-44 sm:h-56 flex items-center justify-center p-5">
+                        <img src="https://i.ibb.co/9kbcYCLc/bidhaa-packaging.png" alt="Packaging Box" class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/400x300/f4f6f9/0066CC?text=JOGLO+Packaging+Box'">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <h3 class="font-montserrat font-bold text-sm sm:text-base text-gray-900">Packaging Box</h3>
+                        <p class="text-xs text-gray-500 mt-1">Custom gift packaging</p>
+                    </div>
+                </div>
+
+                <!-- 4. Farm Bag -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100/50 h-44 sm:h-56 flex items-center justify-center p-5">
+                        <img src="https://i.ibb.co/cc9hC3N8/bidhaa-shamba.png" alt="Farm Bag" class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/400x300/f4f6f9/0066CC?text=JOGLO+Farm+Bag'">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <h3 class="font-montserrat font-bold text-sm sm:text-base text-gray-900">Farm Bag</h3>
+                        <p class="text-xs text-gray-500 mt-1">Fresh farm produce</p>
+                    </div>
+                </div>
+
+                <!-- 5. Gift Box & Mug -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100/50 h-44 sm:h-56 flex items-center justify-center p-5">
+                        <img src="https://i.ibb.co/SDGcv2Wk/bidhaa-zawadi.png" alt="Gift Box & Mug" class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/400x300/f4f6f9/EE1C25?text=JOGLO+Gift+Box+%26+Mug'">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <h3 class="font-montserrat font-bold text-sm sm:text-base text-gray-900">Gift Box & Mug</h3>
+                        <p class="text-xs text-gray-500 mt-1">Perfect gift set</p>
+                    </div>
+                </div>
+
+                <!-- 6. Cap -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100/50 h-44 sm:h-56 flex items-center justify-center p-5">
+                        <img src="https://i.ibb.co/hJ5PJZRH/Meta-AI-982538632-1184532977559359-5783058630620781273-n-20261230-113837.webp" alt="Cap" class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/400x300/f4f6f9/0066CC?text=JOGLO+Cap'">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <h3 class="font-montserrat font-bold text-sm sm:text-base text-gray-900">Cap</h3>
+                        <p class="text-xs text-gray-500 mt-1">Classic branded cap</p>
+                    </div>
+                </div>
+
+                <!-- 7. Umbrella -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100/50 h-44 sm:h-56 flex items-center justify-center p-5">
+                        <img src="https://i.ibb.co/3DKmVnh/Meta-AI-984729412-1859735878639462-400534886807218557-n-20261230-113502.webp" alt="Umbrella" class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/400x300/f4f6f9/0B2C6B?text=JOGLO+Umbrella'">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <h3 class="font-montserrat font-bold text-sm sm:text-base text-gray-900">Umbrella</h3>
+                        <p class="text-xs text-gray-500 mt-1">Branded umbrella</p>
+                    </div>
+                </div>
+
+                <!-- 8. Construction Helmet -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100/50 h-44 sm:h-56 flex items-center justify-center p-5">
+                        <img src="https://i.ibb.co/qLsDjrsT/Meta-AI-982030253-1920221718965307-460377734384309989-n-20261230-113257.webp" alt="Construction Helmet" class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/400x300/f4f6f9/444444?text=JOGLO+Safety+Helmet'">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <h3 class="font-montserrat font-bold text-sm sm:text-base text-gray-900">Construction Helmet</h3>
+                        <p class="text-xs text-gray-500 mt-1">Safety helmet</p>
+                    </div>
+                </div>
+
+                <!-- 9. Safety Vest -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100/50 h-44 sm:h-56 flex items-center justify-center p-5">
+                        <img src="https://i.ibb.co/KzNr9Bh7/Meta-AI-990713154-29247064051655876-391089551093539400-n-20261230-113248.webp" alt="Safety Vest" class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/400x300/f4f6f9/EE1C25?text=JOGLO+Safety+Vest'">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <h3 class="font-montserrat font-bold text-sm sm:text-base text-gray-900">Safety Vest</h3>
+                        <p class="text-xs text-gray-500 mt-1">High-visibility vest</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES STRIP -->
+    <section id="services" class="bg-gradient-to-b from-gray-50 to-white py-14 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center justify-center mb-4 p-3 rounded-2xl bg-white shadow-sm border border-gray-100">
+                <img src="https://i.ibb.co/5g64Rgjh/joglo-only-hq.png" alt="JOGLO Icon" class="h-14 w-auto object-contain">
+            </div>
+            <h2 class="font-montserrat font-extrabold text-2xl sm:text-3xl text-gray-900 tracking-tight">
+                Complete Business & Lifestyle Solutions
+            </h2>
+            <p class="text-gray-600 text-sm sm:text-base max-w-3xl mx-auto mt-3 leading-relaxed">
+                From custom printing and corporate gifts to fresh farm produce and daily café essentials, JOGLO brings reliability, quality, and brand consistency across every sector.
+            </p>
+            <div class="mt-7 flex flex-wrap justify-center gap-2.5 text-xs font-bold">
+                <span class="bg-blue-50 text-jogloBlue px-4 py-2 rounded-full border border-blue-100">Prints & Branding</span>
+                <span class="bg-red-50 text-jogloRed px-4 py-2 rounded-full border border-red-100">Corporate Gifts</span>
+                <span class="bg-blue-50 text-jogloBlue px-4 py-2 rounded-full border border-blue-100">Creative Studio</span>
+                <span class="bg-red-50 text-jogloRed px-4 py-2 rounded-full border border-red-100">Packaging & Farm</span>
+                <span class="bg-blue-50 text-jogloBlue px-4 py-2 rounded-full border border-blue-100">Café & Holdings</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER BAR -->
+    <footer id="contact" class="bg-jogloFooter text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+                
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 font-bold tracking-wider uppercase text-[10px] sm:text-xs text-gray-200">
+                    <span>PRINTS</span><span class="text-jogloRed">•</span>
+                    <span>GIFTS</span><span class="text-jogloRed">•</span>
+                    <span>STUDIO</span><span class="text-jogloRed">•</span>
+                    <span>INDUSTRIES</span><span class="text-jogloRed">•</span>
+                    <span>PACKAGING</span><span class="text-jogloRed">•</span>
+                    <span>FARM</span><span class="text-jogloRed">•</span>
+                    <span>CAFÉ</span><span class="text-jogloRed">•</span>
+                    <span>HOLDINGS</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <a href="https://www.joglo.com" target="_blank" class="flex items-center gap-2 hover:text-blue-300 transition font-medium">
+                        <i class="fa-solid fa-globe text-xs"></i>
+                        <span>www.joglo.com</span>
+                    </a>
+                    <div class="flex items-center gap-4 text-base">
+                        <a href="#" aria-label="Facebook" class="hover:text-blue-400 transition transform hover:scale-110"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram" class="hover:text-pink-400 transition transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp" class="hover:text-green-400 transition transform hover:scale-110"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART MODAL -->
+    <div id="cartModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative border border-gray-100 transform transition-all">
+            <button onclick="closeCart()" class="absolute top-5 right-5 text-gray-400 hover:text-gray-800 text-2xl leading-none">&times;</button>
+            <h3 class="font-montserrat font-extrabold text-xl text-gray-900 mb-5">Your Cart (2)</h3>
+            <div class="space-y-4 border-b border-gray-100 pb-5 mb-5 text-sm">
+                <div class="flex justify-between items-center bg-gray-50 p-3 rounded-xl">
+                    <span class="font-medium text-gray-800">1x Polo Shirt <span class="text-gray-400 text-xs block">Premium branded polo</span></span>
+                    <span class="font-bold text-jogloBlue">$25.00</span>
+                </div>
+                <div class="flex justify-between items-center bg-gray-50 p-3 rounded-xl">
+                    <span class="font-medium text-gray-800">1x Café Cup <span class="text-gray-400 text-xs block">Hot drinks to go</span></span>
+                    <span class="font-bold text-jogloBlue">$12.00</span>
+                </div>
+            </div>
+            <div class="flex justify-between items-center font-extrabold text-lg mb-6">
+                <span class="text-gray-900">Total</span>
+                <span class="text-jogloRed text-xl">$37.00</span>
+            </div>
+            <button onclick="closeCart()" class="w-full py-3.5 rounded-full btn-gradient text-white font-bold text-sm shadow-lg">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Auto-Sliding Animation with Unique Transitions + Dots Sync
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 3800);
+        }
+
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 3800);
+        }
+    </script>
+</body>
+</html>
